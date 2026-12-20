@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="50%" stop-color="#e0e7ff"/>
+      <stop offset="100%" stop-color="#f3e8ff"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#312e81" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="520" cy="95" r="95" fill="#7c3aed" opacity="0.09"/>
+  <circle cx="110" cy="390" r="90" fill="#2563eb" opacity="0.09"/>
+  <ellipse cx="320" cy="400" rx="155" ry="18" fill="#1e3a8a" opacity="0.14"/>
+  <g transform="translate(320 242) rotate(-5) translate(-130 -150)" filter="url(#shadow)">
+    <!-- Sticky note tabs sticking out -->
+    <rect x="242" y="60" width="38" height="22" rx="4" fill="#fbbf24"/>
+    <rect x="242" y="102" width="42" height="22" rx="4" fill="#34d399"/>
+    <rect x="242" y="156" width="36" height="22" rx="4" fill="#f472b6"/>
+    <!-- Back pages -->
+    <rect x="16" y="14" width="244" height="286" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="10" y="8" width="244" height="286" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <!-- Main cover -->
+    <rect x="0" y="0" width="248" height="288" rx="16" fill="url(#cover)"/>
+    <!-- Spine bar -->
+    <rect x="0" y="0" width="34" height="288" rx="16" fill="#1e3a8a" opacity="0.5"/>
+    <!-- Spiral rings -->
+    <g fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round">
+      <path d="M-12 36 C8 28, 18 44, 0 50"/>
+      <path d="M-12 72 C8 64, 18 80, 0 86"/>
+      <path d="M-12 108 C8 100, 18 116, 0 122"/>
+      <path d="M-12 144 C8 136, 18 152, 0 158"/>
+      <path d="M-12 180 C8 172, 18 188, 0 194"/>
+      <path d="M-12 216 C8 208, 18 224, 0 230"/>
+      <path d="M-12 252 C8 244, 18 260, 0 266"/>
+    </g>
+    <!-- Cover typography -->
+    <rect x="52" y="42" width="164" height="8" rx="4" fill="#bfdbfe" opacity="0.7"/>
+    <text x="52" y="92" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff">Engineering</text>
+    <text x="52" y="122" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff">Mathematics</text>
+    <rect x="52" y="140" width="82" height="28" rx="14" fill="#ffffff" opacity="0.22"/>
+    <text x="93" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">VOL. II</text>
+    <!-- Decorative graph / curve -->
+    <rect x="52" y="192" width="164" height="62" rx="10" fill="#ffffff" opacity="0.16"/>
+    <path d="M68 238 C98 198, 128 246, 158 208 C172 190, 188 214, 200 202" fill="none" stroke="#e0e7ff" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="198" y="242" text-anchor="end" font-family="Georgia, serif" font-size="24" font-style="italic" fill="#ffffff" opacity="0.9">Σ fx</text>
+  </g>
+</svg>

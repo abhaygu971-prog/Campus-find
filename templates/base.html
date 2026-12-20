@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CampusFind – College Lost &amp; Found Portal{% endblock %}</title>
+
+    <!-- Google Fonts: clean modern sans-serif typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Free Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main Custom Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- ================================================================
+         NAVIGATION BAR
+    ================================================================ -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="{{ url_for('index') }}" class="brand">
+                <span class="brand-icon">
+                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                </span>
+                <span class="brand-text">Campus<span class="brand-accent">Find</span></span>
+            </a>
+
+            <!-- Mobile hamburger toggle -->
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">
+                    <i class="fa-solid fa-house"></i> Home
+                </a>
+                <a href="{{ url_for('browse') }}" class="nav-link {% if request.endpoint in ['browse', 'item_detail'] %}active{% endif %}">
+                    <i class="fa-solid fa-compass"></i> Browse Items
+                </a>
+                <a href="{{ url_for('report_lost') }}" class="nav-link {% if request.endpoint == 'report_lost' %}active{% endif %}">
+                    <i class="fa-solid fa-circle-exclamation"></i> Report Lost
+                </a>
+                <a href="{{ url_for('report_found') }}" class="nav-link {% if request.endpoint == 'report_found' %}active{% endif %}">
+                    <i class="fa-solid fa-hand-holding-heart"></i> Report Found
+                </a>
+
+                {% if is_admin %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="nav-btn nav-btn-admin">
+                        <i class="fa-solid fa-shield-halved"></i> Dashboard
+                    </a>
+                    <a href="{{ url_for('admin_logout') }}" class="nav-link nav-logout" title="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('admin_login') }}" class="nav-btn nav-btn-outline">
+                        <i class="fa-solid fa-user-shield"></i> Admin
+                    </a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================================================================
+         FLASH MESSAGES (Success / Error Notifications)
+    ================================================================ -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container container" id="flashContainer">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}" role="alert">
+                        <div class="flash-content">
+                            {% if category == 'success' %}
+                                <i class="fa-solid fa-circle-check"></i>
+                            {% else %}
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            {% endif %}
+                            <span>{{ message }}</span>
+                        </div>
+                        <button type="button" class="flash-close" aria-label="Close message">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- ================================================================
+         MAIN PAGE CONTENT
+    ================================================================ -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ================================================================
+         FOOTER
+    ================================================================ -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="{{ url_for('index') }}" class="brand footer-logo">
+                    <span class="brand-icon">
+                        <i class="fa-solid fa-magnifying-glass-location"></i>
+                    </span>
+                    <span class="brand-text">Campus<span class="brand-accent">Find</span></span>
+                </a>
+                <p>
+                    A student-friendly College Lost &amp; Found Portal helping students
+                    reunite with misplaced belongings quickly and safely.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ url_for('index') }}"><i class="fa-solid fa-angle-right"></i> Home</a></li>
+                    <li><a href="{{ url_for('browse') }}"><i class="fa-solid fa-angle-right"></i> Browse All Items</a></li>
+                    <li><a href="{{ url_for('report_lost') }}"><i class="fa-solid fa-angle-right"></i> Report Lost Item</a></li>
+                    <li><a href="{{ url_for('report_found') }}"><i class="fa-solid fa-angle-right"></i> Report Found Item</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Portal Info</h4>
+                <ul>
+                    <li><a href="{{ url_for('browse', type='lost') }}"><i class="fa-solid fa-angle-right"></i> Active Lost Reports</a></li>
+                    <li><a href="{{ url_for('browse', type='found') }}"><i class="fa-solid fa-angle-right"></i> Found Items List</a></li>
+                    <li><a href="{{ url_for('browse', status='recovered') }}"><i class="fa-solid fa-angle-right"></i> Recovered Stories</a></li>
+                    <li><a href="{{ url_for('admin_login') }}"><i class="fa-solid fa-angle-right"></i> Admin Login</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Safety Note</h4>
+                <p class="footer-note">
+                    <i class="fa-solid fa-lock"></i>
+                    Contact details are hidden from public cards and shown only on
+                    individual item detail pages. Always verify ownership before
+                    handing over an item.
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; {{ current_year }} CampusFind – College Lost &amp; Found Portal</p>
+                <p>Built with Python Flask, SQLite, HTML, CSS &amp; JavaScript</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript File -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

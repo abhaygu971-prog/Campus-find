@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard – CampusFind{% endblock %}
+
+{% block content %}
+<section class="page-header page-header-dashboard">
+    <div class="container dashboard-header-row">
+        <div>
+            <span class="page-badge"><i class="fa-solid fa-shield-halved"></i> Administrator Panel</span>
+            <h1>CampusFind Dashboard</h1>
+            <p>Signed in as <strong>{{ admin_username }}</strong>. Review, filter, recover, or remove reported items.</p>
+        </div>
+        <div class="dashboard-header-actions">
+            <a href="{{ url_for('browse') }}" class="btn btn-cta-outline">
+                <i class="fa-solid fa-eye"></i> Public Portal
+            </a>
+            <a href="{{ url_for('admin_logout') }}" class="btn btn-light-primary">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Dashboard Statistics Grid -->
+        <div class="dashboard-stats-grid">
+            <div class="stat-card stat-total">
+                <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <div class="stat-info">
+                    <h3>{{ stats.total_items }}</h3>
+                    <p>Total Reports</p>
+                </div>
+            </div>
+            <div class="stat-card stat-lost">
+                <div class="stat-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                <div class="stat-info">
+                    <h3>{{ stats.total_lost }}</h3>
+                    <p>Lost ({{ stats.active_lost }} active)</p>
+                </div>
+            </div>
+            <div class="stat-card stat-found">
+                <div class="stat-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                <div class="stat-info">
+                    <h3>{{ stats.total_found }}</h3>
+                    <p>Found ({{ stats.active_found }} active)</p>
+                </div>
+            </div>
+            <div class="stat-card stat-recovered">
+                <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <div class="stat-info">
+                    <h3>{{ stats.total_recovered }}</h3>
+                    <p>Recovered ({{ stats.recovery_rate }}%)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Distribution Card (Pure CSS bars — great AI & DS visual touch) -->
+        {% if category_breakdown %}
+            <div class="analytics-card">
+                <div class="analytics-header">
+                    <h3><i class="fa-solid fa-chart-column"></i> Reports by Category</h3>
+                    <span class="analytics-subtitle">Live SQLite aggregation</span>
+                </div>
+                <div class="bar-chart">
+                    {% for row in category_breakdown %}
+                        <div class="bar-row">
+                            <span class="bar-label">{{ row.category }}</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width: {{ row.percent }}%;"></div>
+                            </div>
+                            <span class="bar-count">{{ row.count }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Table Card -->
+        <div class="table-card">
+            <div class="table-toolbar">
+                <div>
+                    <h2>All Item Reports</h2>
+                    <p>Showing {{ items|length }} report{{ 's' if items|length != 1 else '' }}</p>
+                </div>
+
+                <form action="{{ url_for('admin_dashboard') }}" method="GET" class="admin-filter-form">
+                    <input type="text"
+                           name="q"
+                           value="{{ filters.q }}"
+                           placeholder="Search item, student, location...">
+                    <select name="type">
+                        <option value="">All Types</option>
+                        <option value="lost" {% if filters.type == 'lost' %}selected{% endif %}>Lost</option>
+                        <option value="found" {% if filters.type == 'found' %}selected{% endif %}>Found</option>
+                    </select>
+                    <select name="status">
+                        <option value="">All Status</option>
+                        <option value="active" {% if filters.status == 'active' %}selected{% endif %}>Active</option>
+                        <option value="recovered" {% if filters.status == 'recovered' %}selected{% endif %}>Recovered</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        <i class="fa-solid fa-filter"></i> Filter
+                    </button>
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm btn-outline">Reset</a>
+                </form>
+            </div>
+
+            {% if items %}
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Item</th>
+                                <th>Type</th>
+                                <th>Reporter &amp; Contact</th>
+                                <th>Location</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th class="text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in items %}
+                                <tr>
+                                    <td class="id-cell">#{{ item.id }}</td>
+                                    <td>
+                                        <div class="table-item-cell">
+                                            {% if item.image %}
+                                                <img src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                                                     alt="{{ item.item_name }}"
+                                                     class="table-thumb">
+                                            {% else %}
+                                                <div class="table-thumb-placeholder">
+                                                    <i class="fa-solid fa-box"></i>
+                                                </div>
+                                            {% endif %}
+                                            <div>
+                                                <a href="{{ url_for('item_detail', item_id=item.id) }}" class="table-item-name">
+                                                    {{ item.item_name }}
+                                                </a>
+                                                <small class="table-sub">{{ item.category }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge {% if item.report_type == 'lost' %}badge-lost{% else %}badge-found{% endif %}">
+                                            {{ item.report_type|capitalize }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="table-reporter">{{ item.student_name }}</div>
+                                        <small class="table-sub">{{ item.contact }}</small>
+                                    </td>
+                                    <td>{{ item.location }}</td>
+                                    <td class="nowrap">{{ item.item_date }}</td>
+                                    <td>
+                                        {% if item.status == 'recovered' %}
+                                            <span class="badge badge-recovered">
+                                                <i class="fa-solid fa-check"></i> Recovered
+                                            </span>
+                                        {% else %}
+                                            <span class="badge badge-active">
+                                                <i class="fa-solid fa-clock"></i> Active
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <a href="{{ url_for('item_detail', item_id=item.id) }}"
+                                               class="icon-btn icon-btn-view"
+                                               title="View Details">
+                                                <i class="fa-solid fa-eye"></i>
+                                            </a>
+
+                                            <form action="{{ url_for('admin_update_status', item_id=item.id) }}" method="POST">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                {% if item.status == 'active' %}
+                                                    <input type="hidden" name="status" value="recovered">
+                                                    <button type="submit"
+                                                            class="icon-btn icon-btn-recover"
+                                                            title="Mark as Recovered">
+                                                        <i class="fa-solid fa-circle-check"></i>
+                                                    </button>
+                                                {% else %}
+                                                    <input type="hidden" name="status" value="active">
+                                                    <button type="submit"
+                                                            class="icon-btn icon-btn-reopen"
+                                                            title="Reopen as Active">
+                                                        <i class="fa-solid fa-rotate-left"></i>
+                                                    </button>
+                                                {% endif %}
+                                            </form>
+
+                                            <button type="button"
+                                                    class="icon-btn icon-btn-delete open-delete-modal"
+                                                    title="Delete Report"
+                                                    data-action="{{ url_for('admin_delete_item', item_id=item.id) }}"
+                                                    data-name="{{ item.item_name }}">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state compact">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <h3>No reports match your filter</h3>
+                    <p>Reset the filter to view all items in the database.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Custom Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteModal" aria-hidden="true">
+    <div class="modal-card">
+        <div class="modal-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3>Delete This Report?</h3>
+        <p>Are you sure you want to permanently remove <strong id="deleteItemName">this item</strong>? This action cannot be undone.</p>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-outline" id="cancelDeleteBtn">Cancel</button>
+            <form method="POST" id="deleteConfirmForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fa-solid fa-trash"></i> Yes, Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

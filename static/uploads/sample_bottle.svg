@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="50%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+    <linearGradient id="bottle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="28%" stop-color="#3b82f6"/>
+      <stop offset="58%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="40%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-20%" width="160%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1e3a8a" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="520" cy="110" r="100" fill="#7c3aed" opacity="0.08"/>
+  <circle cx="130" cy="380" r="95" fill="#2563eb" opacity="0.09"/>
+  <ellipse cx="320" cy="408" rx="90" ry="16" fill="#1e3a8a" opacity="0.16"/>
+  <g filter="url(#shadow)">
+    <!-- Carry loop -->
+    <path d="M294 68 C294 34, 346 34, 346 68" fill="none" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+    <!-- Cap -->
+    <rect x="282" y="64" width="76" height="40" rx="10" fill="url(#cap)"/>
+    <rect x="282" y="96" width="76" height="8" rx="3" fill="#e2e8f0"/>
+    <!-- Steel neck -->
+    <rect x="288" y="104" width="64" height="14" fill="#cbd5e1"/>
+    <!-- Bottle body -->
+    <path d="M288 118 C288 134, 256 146, 256 176 L256 376 C256 394, 270 404, 288 404 L352 404 C370 404, 384 394, 384 376 L384 176 C384 146, 352 134, 352 118 Z" fill="url(#bottle)"/>
+    <!-- Vertical gloss highlight -->
+    <rect x="275" y="168" width="14" height="214" rx="7" fill="#ffffff" opacity="0.22"/>
+    <rect x="296" y="168" width="5" height="214" rx="2.5" fill="#ffffff" opacity="0.12"/>
+    <!-- Bottom steel rim -->
+    <path d="M256 382 L384 382 L384 384 C384 396, 370 404, 352 404 L288 404 C270 404, 256 396, 256 384 Z" fill="#94a3b8" opacity="0.45"/>
+    <!-- Subtle wave emblem -->
+    <circle cx="320" cy="285" r="22" fill="none" stroke="#e0e7ff" stroke-width="2.5" opacity="0.65"/>
+    <path d="M306 287 Q313 276, 320 287 T334 287" fill="none" stroke="#e0e7ff" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+  </g>
+</svg>

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Report Lost Item – CampusFind{% endblock %}
+
+{% block content %}
+<section class="page-header page-header-blue">
+    <div class="container">
+        <span class="page-badge"><i class="fa-solid fa-circle-exclamation"></i> Lost Report</span>
+        <h1>Report a Lost Item</h1>
+        <p>Share accurate details so fellow students can quickly recognize and return your item.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container form-layout">
+        <div class="form-card animate-fade-up">
+            <form action="{{ url_for('report_lost') }}" method="POST" enctype="multipart/form-data" class="item-form" id="reportForm" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="student_name">Student Name <span class="required">*</span></label>
+                        <input type="text"
+                               id="student_name"
+                               name="student_name"
+                               value="{{ form_data.get('student_name', '') }}"
+                               placeholder="e.g., Aarav Sharma"
+                               required
+                               minlength="2">
+                        <small class="field-error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="item_name">Item Name <span class="required">*</span></label>
+                        <input type="text"
+                               id="item_name"
+                               name="item_name"
+                               value="{{ form_data.get('item_name', '') }}"
+                               placeholder="e.g., Casio Scientific Calculator"
+                               required
+                               minlength="3">
+                        <small class="field-error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category <span class="required">*</span></label>
+                        <select id="category" name="category" required>
+                            <option value="">-- Select Category --</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat }}" {% if form_data.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="field-error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="item_date">Date Lost <span class="required">*</span></label>
+                        <input type="date"
+                               id="item_date"
+                               name="item_date"
+                               value="{{ form_data.get('item_date', today_date) }}"
+                               max="{{ today_date }}"
+                               required>
+                        <small class="field-error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Last Seen Location <span class="required">*</span></label>
+                        <input type="text"
+                               id="location"
+                               name="location"
+                               list="campusLocations"
+                               value="{{ form_data.get('location', '') }}"
+                               placeholder="e.g., Central Library"
+                               required
+                               minlength="2">
+                        <datalist id="campusLocations">
+                            {% for loc in suggested_locations %}
+                                <option value="{{ loc }}">
+                            {% endfor %}
+                        </datalist>
+                        <small class="field-error"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact">Contact Information <span class="required">*</span></label>
+                        <input type="text"
+                               id="contact"
+                               name="contact"
+                               value="{{ form_data.get('contact', '') }}"
+                               placeholder="Email or phone (hidden from public cards)"
+                               required
+                               minlength="6">
+                        <small class="field-hint"><i class="fa-solid fa-lock"></i> Shown only on the item details page.</small>
+                        <small class="field-error"></small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description <span class="required">*</span></label>
+                    <textarea id="description"
+                              name="description"
+                              rows="4"
+                              placeholder="Mention color, brand, unique stickers, scratches, or where exactly you last saw it..."
+                              required
+                              minlength="10">{{ form_data.get('description', '') }}</textarea>
+                    <small class="field-error"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Upload Item Image <span class="optional">(Optional, max 5 MB)</span></label>
+                    <div class="upload-zone" id="uploadZone">
+                        <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.gif,.webp,image/*">
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <p><strong>Click to choose an image</strong> or drag and drop here</p>
+                            <span>Supports PNG, JPG, JPEG, GIF, WEBP (up to 5 MB)</span>
+                        </div>
+                        <div class="upload-preview" id="uploadPreview" style="display: none;">
+                            <img id="previewImg" src="" alt="Selected item preview">
+                            <div class="preview-info">
+                                <span id="previewName"></span>
+                                <button type="button" class="btn btn-sm btn-outline" id="removeImageBtn">
+                                    <i class="fa-solid fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Lost Report
+                    </button>
+                    <a href="{{ url_for('browse') }}" class="btn btn-outline btn-lg">Cancel</a>
+                </div>
+            </form>
+        </div>
+
+        <aside class="form-sidebar">
+            <div class="info-card">
+                <h3><i class="fa-solid fa-lightbulb"></i> Tips for Faster Recovery</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Use a specific item name (e.g., “Black Casio fx-991EX”).</li>
+                    <li><i class="fa-solid fa-check"></i> Describe unique marks like stickers, covers, or keychains.</li>
+                    <li><i class="fa-solid fa-check"></i> Pick the exact campus building or lab where you last saw it.</li>
+                    <li><i class="fa-solid fa-check"></i> Upload a photo if you have one from earlier.</li>
+                </ul>
+            </div>
+
+            <div class="info-card info-card-purple">
+                <h3><i class="fa-solid fa-hand-holding-heart"></i> Found an Item Instead?</h3>
+                <p>Switch to the Found Item form to help return someone else’s belonging.</p>
+                <a href="{{ url_for('report_found') }}" class="btn btn-purple btn-full">
+                    Go to Report Found <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

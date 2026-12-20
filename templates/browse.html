@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Browse Items – CampusFind{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <span class="page-badge"><i class="fa-solid fa-compass"></i> Campus Directory</span>
+        <h1>Browse Lost &amp; Found Items</h1>
+        <p>Search by keyword or filter reports by type, category, location, and recovery status.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Search & Filter Toolbar -->
+        <form action="{{ url_for('browse') }}" method="GET" class="filter-panel" id="filterForm">
+            <div class="filter-search-row">
+                <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text"
+                           name="q"
+                           id="searchInput"
+                           value="{{ filters.q }}"
+                           placeholder="Search by item name, description, or category...">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-search"></i> Search
+                </button>
+                <a href="{{ url_for('browse') }}" class="btn btn-outline">
+                    <i class="fa-solid fa-rotate-left"></i> Reset
+                </a>
+            </div>
+
+            <div class="filter-select-row">
+                <div class="filter-group">
+                    <label for="filterType"><i class="fa-solid fa-filter"></i> Report Type</label>
+                    <select name="type" id="filterType" class="auto-submit">
+                        <option value="">All Reports</option>
+                        <option value="lost" {% if filters.type == 'lost' %}selected{% endif %}>Lost Items</option>
+                        <option value="found" {% if filters.type == 'found' %}selected{% endif %}>Found Items</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterCategory"><i class="fa-solid fa-tag"></i> Category</label>
+                    <select name="category" id="filterCategory" class="auto-submit">
+                        <option value="">All Categories</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat }}" {% if filters.category == cat %}selected{% endif %}>{{ cat }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterLocation"><i class="fa-solid fa-location-dot"></i> Location</label>
+                    <select name="location" id="filterLocation" class="auto-submit">
+                        <option value="">All Locations</option>
+                        {% for loc in locations %}
+                            <option value="{{ loc }}" {% if filters.location == loc %}selected{% endif %}>{{ loc }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterStatus"><i class="fa-solid fa-circle-check"></i> Status</label>
+                    <select name="status" id="filterStatus" class="auto-submit">
+                        <option value="">All Statuses</option>
+                        <option value="active" {% if filters.status == 'active' %}selected{% endif %}>Active</option>
+                        <option value="recovered" {% if filters.status == 'recovered' %}selected{% endif %}>Recovered</option>
+                    </select>
+                </div>
+            </div>
+        </form>
+
+        <!-- Results Summary Bar -->
+        <div class="results-bar">
+            <p>
+                Showing <strong>{{ items|length }}</strong> of <strong>{{ total_all }}</strong> reported item{{ 's' if total_all != 1 else '' }}
+                {% if filters.q %} for “<strong>{{ filters.q }}</strong>”{% endif %}
+            </p>
+            <div class="results-privacy-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                Contact details are visible inside Item Details only.
+            </div>
+        </div>
+
+        <!-- Item Cards Grid -->
+        {% if items %}
+            <div class="items-grid">
+                {% for item in items %}
+                    <article class="item-card animate-on-scroll">
+                        <div class="item-image-wrap">
+                            {% if item.image %}
+                                <img src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                                     alt="{{ item.item_name }}"
+                                     loading="lazy"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="item-image-fallback" style="display: none;">
+                                    <i class="fa-solid fa-image"></i>
+                                    <span>No image available</span>
+                                </div>
+                            {% else %}
+                                <div class="item-image-fallback">
+                                    <i class="fa-solid fa-box-archive"></i>
+                                    <span>{{ item.category }}</span>
+                                </div>
+                            {% endif %}
+
+                            <div class="card-badges">
+                                <span class="badge {% if item.report_type == 'lost' %}badge-lost{% else %}badge-found{% endif %}">
+                                    {% if item.report_type == 'lost' %}
+                                        <i class="fa-solid fa-circle-exclamation"></i> Lost
+                                    {% else %}
+                                        <i class="fa-solid fa-hand-holding-heart"></i> Found
+                                    {% endif %}
+                                </span>
+                                {% if item.status == 'recovered' %}
+                                    <span class="badge badge-recovered">
+                                        <i class="fa-solid fa-check"></i> Recovered
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="item-card-body">
+                            <span class="item-category">
+                                <i class="fa-solid fa-tag"></i> {{ item.category }}
+                            </span>
+                            <h3 class="item-title">{{ item.item_name }}</h3>
+                            <p class="item-desc">
+                                {{ item.description[:100] }}{% if item.description|length > 100 %}...{% endif %}
+                            </p>
+
+                            <div class="item-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> {{ item.location }}</span>
+                                <span><i class="fa-regular fa-calendar"></i> {{ item.item_date }}</span>
+                            </div>
+
+                            <!-- NOTE: Contact info is intentionally NOT displayed on public cards -->
+                            <a href="{{ url_for('item_detail', item_id=item.id) }}" class="btn btn-card">
+                                View Details <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>No matching items found</h3>
+                <p>Try clearing some filters or searching with a different keyword.</p>
+                <div class="empty-actions">
+                    <a href="{{ url_for('browse') }}" class="btn btn-primary">Show All Items</a>
+                    <a href="{{ url_for('report_lost') }}" class="btn btn-outline">Report Lost Item</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

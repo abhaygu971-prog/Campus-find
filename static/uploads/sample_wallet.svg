@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="50%" stop-color="#e0e7ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="leather" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="idcard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1e1b4b" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="120" cy="110" r="105" fill="#7c3aed" opacity="0.08"/>
+  <circle cx="530" cy="380" r="95" fill="#2563eb" opacity="0.08"/>
+  <ellipse cx="320" cy="378" rx="180" ry="18" fill="#1e293b" opacity="0.14"/>
+  <g transform="translate(320 250) rotate(-4) translate(-165 -115)" filter="url(#shadow)">
+    <!-- Peeking College ID Card -->
+    <g transform="translate(46 -42) rotate(5)">
+      <rect x="0" y="0" width="176" height="106" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <rect x="0" y="0" width="176" height="30" rx="12" fill="url(#idcard)"/>
+      <rect x="0" y="18" width="176" height="12" fill="url(#idcard)"/>
+      <circle cx="34" cy="60" r="18" fill="#e0e7ff"/>
+      <circle cx="34" cy="54" r="7" fill="#6366f1"/>
+      <path d="M22 72 C24 64, 44 64, 46 72" fill="#6366f1"/>
+      <rect x="64" y="48" width="90" height="10" rx="5" fill="#94a3b8"/>
+      <rect x="64" y="65" width="64" height="8" rx="4" fill="#cbd5e1"/>
+      <rect x="14" y="11" width="68" height="8" rx="4" fill="#ffffff" opacity="0.85"/>
+    </g>
+    <!-- Wallet body -->
+    <rect x="0" y="10" width="330" height="215" rx="22" fill="url(#leather)"/>
+    <!-- Stitched border -->
+    <rect x="12" y="22" width="306" height="191" rx="16" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="7 6" opacity="0.7"/>
+    <!-- Front fold flap -->
+    <path d="M210 10 L308 10 C320 10, 330 20, 330 32 L330 203 C330 215, 320 225, 308 225 L210 225 Z" fill="#0f172a" opacity="0.35"/>
+    <!-- Clasp strap -->
+    <rect x="242" y="92" width="96" height="52" rx="16" fill="#334155" stroke="#475569" stroke-width="2"/>
+    <circle cx="272" cy="118" r="11" fill="#94a3b8"/>
+    <circle cx="272" cy="118" r="6" fill="#cbd5e1"/>
+  </g>
+</svg>

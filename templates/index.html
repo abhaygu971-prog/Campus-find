@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% block title %}CampusFind – College Lost &amp; Found Portal{% endblock %}
+
+{% block content %}
+<!-- ====================================================================
+     HERO BANNER
+==================================================================== -->
+<section class="hero">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+
+    <div class="container hero-grid">
+        <div class="hero-text animate-fade-up">
+            <span class="hero-badge">
+                <i class="fa-solid fa-graduation-cap"></i>
+                Official College Lost &amp; Found Hub
+            </span>
+            <h1>Lost Something on Campus? <span>Let’s Find It Together.</span></h1>
+            <p class="hero-subtitle">
+                Report misplaced items, post things you’ve found, search by category
+                or campus location, and help reunite students with their belongings
+                in just a few clicks.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{{ url_for('report_lost') }}" class="btn btn-light-primary btn-lg">
+                    <i class="fa-solid fa-circle-exclamation"></i> Report Lost Item
+                </a>
+                <a href="{{ url_for('report_found') }}" class="btn btn-hero-purple btn-lg">
+                    <i class="fa-solid fa-hand-holding-heart"></i> Report Found Item
+                </a>
+            </div>
+
+            <div class="hero-trust">
+                <span><i class="fa-solid fa-shield-check"></i> Privacy-safe contact view</span>
+                <span><i class="fa-solid fa-bolt"></i> Instant database updates</span>
+                <span><i class="fa-solid fa-mobile-screen"></i> Mobile friendly</span>
+            </div>
+        </div>
+
+        <div class="hero-visual animate-fade-up delay-1">
+            <div class="hero-card-stack">
+                <div class="hero-preview-card floating">
+                    <div class="preview-icon blue">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div class="preview-body">
+                        <span class="badge badge-lost">Lost</span>
+                        <h4>Scientific Calculator</h4>
+                        <p><i class="fa-solid fa-location-dot"></i> Central Library</p>
+                    </div>
+                </div>
+
+                <div class="hero-preview-card preview-offset floating-delay">
+                    <div class="preview-icon purple">
+                        <i class="fa-solid fa-bottle-water"></i>
+                    </div>
+                    <div class="preview-body">
+                        <span class="badge badge-found">Found</span>
+                        <h4>Royal Blue Steel Bottle</h4>
+                        <p><i class="fa-solid fa-location-dot"></i> Main Canteen</p>
+                    </div>
+                </div>
+
+                <div class="hero-preview-card preview-bottom floating">
+                    <div class="preview-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="preview-body">
+                        <span class="badge badge-recovered">Recovered</span>
+                        <h4>Leather Wallet &amp; ID</h4>
+                        <p><i class="fa-solid fa-sparkles"></i> Safely returned to owner</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     LIVE PORTAL STATISTICS
+==================================================================== -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card stat-lost animate-on-scroll">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 class="counter" data-target="{{ stats.total_lost }}">0</h3>
+                    <p>Total Lost Reports</p>
+                </div>
+            </div>
+
+            <div class="stat-card stat-found animate-on-scroll">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 class="counter" data-target="{{ stats.total_found }}">0</h3>
+                    <p>Total Found Reports</p>
+                </div>
+            </div>
+
+            <div class="stat-card stat-recovered animate-on-scroll">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 class="counter" data-target="{{ stats.total_recovered }}">0</h3>
+                    <p>Items Recovered</p>
+                </div>
+            </div>
+
+            <div class="stat-card stat-rate animate-on-scroll">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div class="stat-info">
+                    <h3><span class="counter" data-target="{{ stats.recovery_rate }}">0</span>%</h3>
+                    <p>Recovery Rate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     RECENTLY REPORTED ITEMS
+==================================================================== -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">Latest Updates</span>
+                <h2>Recently Reported Items</h2>
+                <p>Browse the newest lost and found posts across campus. Contact info is hidden on cards for privacy.</p>
+            </div>
+            <a href="{{ url_for('browse') }}" class="btn btn-outline">
+                View All Items <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        {% if recent_items %}
+            <div class="items-grid">
+                {% for item in recent_items %}
+                    <article class="item-card animate-on-scroll">
+                        <div class="item-image-wrap">
+                            {% if item.image %}
+                                <img src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                                     alt="{{ item.item_name }}"
+                                     loading="lazy"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="item-image-fallback" style="display: none;">
+                                    <i class="fa-solid fa-image"></i>
+                                    <span>No image available</span>
+                                </div>
+                            {% else %}
+                                <div class="item-image-fallback">
+                                    <i class="fa-solid fa-box-archive"></i>
+                                    <span>{{ item.category }}</span>
+                                </div>
+                            {% endif %}
+
+                            <div class="card-badges">
+                                <span class="badge {% if item.report_type == 'lost' %}badge-lost{% else %}badge-found{% endif %}">
+                                    {% if item.report_type == 'lost' %}
+                                        <i class="fa-solid fa-circle-exclamation"></i> Lost
+                                    {% else %}
+                                        <i class="fa-solid fa-hand-holding-heart"></i> Found
+                                    {% endif %}
+                                </span>
+                                {% if item.status == 'recovered' %}
+                                    <span class="badge badge-recovered">
+                                        <i class="fa-solid fa-check"></i> Recovered
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="item-card-body">
+                            <span class="item-category">
+                                <i class="fa-solid fa-tag"></i> {{ item.category }}
+                            </span>
+                            <h3 class="item-title">{{ item.item_name }}</h3>
+                            <p class="item-desc">
+                                {{ item.description[:95] }}{% if item.description|length > 95 %}...{% endif %}
+                            </p>
+
+                            <div class="item-meta">
+                                <span><i class="fa-solid fa-location-dot"></i> {{ item.location }}</span>
+                                <span><i class="fa-regular fa-calendar"></i> {{ item.item_date }}</span>
+                            </div>
+
+                            <!-- NOTE: Contact info is intentionally NOT shown on public cards -->
+                            <a href="{{ url_for('item_detail', item_id=item.id) }}" class="btn btn-card">
+                                View Details <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="fa-solid fa-inbox"></i>
+                <h3>No reports yet</h3>
+                <p>Be the first to report a lost or found item on campus.</p>
+                <a href="{{ url_for('report_lost') }}" class="btn btn-primary">Report an Item</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- ====================================================================
+     HOW IT WORKS
+==================================================================== -->
+<section class="section section-tinted">
+    <div class="container">
+        <div class="section-header centered">
+            <span class="section-tag">Simple 3-Step Flow</span>
+            <h2>How CampusFind Works</h2>
+            <p>Designed to be fast, simple, and trustworthy for every student on campus.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card animate-on-scroll">
+                <span class="step-number">01</span>
+                <div class="step-icon blue">
+                    <i class="fa-solid fa-file-pen"></i>
+                </div>
+                <h3>Submit a Report</h3>
+                <p>Fill out a quick lost or found form with item details, date, campus location, and an optional photo.</p>
+            </div>
+
+            <div class="step-card animate-on-scroll">
+                <span class="step-number">02</span>
+                <div class="step-icon purple">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+                <h3>Search &amp; Filter</h3>
+                <p>Students can easily search by item name and filter reports by Lost/Found, category, or location.</p>
+            </div>
+
+            <div class="step-card animate-on-scroll">
+                <span class="step-number">03</span>
+                <div class="step-icon indigo">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+                <h3>Connect &amp; Recover</h3>
+                <p>Open the item details page to view contact info, verify ownership, and mark the item recovered.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     CALL TO ACTION
+==================================================================== -->
+<section class="section">
+    <div class="container">
+        <div class="cta-banner animate-on-scroll">
+            <div>
+                <h2>Found Someone’s Belonging Today?</h2>
+                <p>Posting takes less than a minute and can make a fellow student’s day.</p>
+            </div>
+            <div class="cta-actions">
+                <a href="{{ url_for('report_found') }}" class="btn btn-light-primary btn-lg">
+                    <i class="fa-solid fa-plus"></i> Post Found Item
+                </a>
+                <a href="{{ url_for('browse') }}" class="btn btn-cta-outline btn-lg">
+                    <i class="fa-solid fa-search"></i> Search Reports
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

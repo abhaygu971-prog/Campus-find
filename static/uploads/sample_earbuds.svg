@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="50%" stop-color="#e0e7ff"/>
+      <stop offset="100%" stop-color="#f3e8ff"/>
+    </linearGradient>
+    <linearGradient id="caseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#312e81" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="140" cy="110" r="100" fill="#2563eb" opacity="0.09"/>
+  <circle cx="510" cy="360" r="110" fill="#7c3aed" opacity="0.09"/>
+  <ellipse cx="320" cy="382" rx="145" ry="18" fill="#1e3a8a" opacity="0.14"/>
+  <g filter="url(#shadow)">
+    <!-- Open lid -->
+    <path d="M204 166 C204 92, 436 92, 436 166 L436 196 L204 196 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+    <path d="M222 178 C222 118, 418 118, 418 178 L418 194 L222 194 Z" fill="#e2e8f0"/>
+    <!-- Left earbud -->
+    <g transform="translate(242 150)">
+      <ellipse cx="26" cy="24" rx="26" ry="21" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <ellipse cx="42" cy="20" rx="8" ry="10" fill="#334155"/>
+      <rect x="12" y="34" width="14" height="58" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="16" y="48" width="6" height="22" rx="3" fill="#2563eb" opacity="0.5"/>
+    </g>
+    <!-- Right earbud -->
+    <g transform="translate(342 150)">
+      <ellipse cx="30" cy="24" rx="26" ry="21" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <ellipse cx="14" cy="20" rx="8" ry="10" fill="#334155"/>
+      <rect x="30" y="34" width="14" height="58" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="34" y="48" width="6" height="22" rx="3" fill="#7c3aed" opacity="0.5"/>
+    </g>
+    <!-- Charging case bottom -->
+    <rect x="196" y="196" width="248" height="174" rx="58" fill="url(#caseGrad)" stroke="#cbd5e1" stroke-width="2"/>
+    <!-- Subtle inner seam -->
+    <path d="M200 202 L440 202" stroke="#94a3b8" stroke-width="2" opacity="0.45"/>
+    <rect x="282" y="196" width="76" height="10" rx="5" fill="#cbd5e1"/>
+    <!-- LED status dot -->
+    <circle cx="320" cy="258" r="7" fill="#22c55e"/>
+    <circle cx="320" cy="258" r="13" fill="#22c55e" opacity="0.22"/>
+    <!-- Gloss highlight -->
+    <rect x="224" y="232" width="12" height="90" rx="6" fill="#ffffff" opacity="0.8"/>
+  </g>
+</svg>

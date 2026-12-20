@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="50%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="strap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#1e293b" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="110" cy="110" r="95" fill="#7c3aed" opacity="0.08"/>
+  <circle cx="520" cy="380" r="105" fill="#2563eb" opacity="0.09"/>
+  <ellipse cx="320" cy="390" rx="150" ry="16" fill="#1e293b" opacity="0.12"/>
+  <g filter="url(#shadow)">
+    <!-- Red braided keychain strap -->
+    <g transform="translate(150 165) rotate(-24)">
+      <path d="M0 16 C0 0, 145 0, 155 18 L155 34 C145 52, 0 52, 0 36 Z" fill="url(#strap)"/>
+      <path d="M12 26 L142 26" stroke="#fecaca" stroke-width="3" stroke-dasharray="10 8" opacity="0.65"/>
+      <rect x="132" y="10" width="22" height="32" rx="5" fill="#334155"/>
+    </g>
+    <!-- Keyring -->
+    <circle cx="316" cy="200" r="42" fill="none" stroke="url(#silver)" stroke-width="11"/>
+    <circle cx="316" cy="200" r="42" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.5"/>
+    <!-- Bike key (silver + black head) -->
+    <g transform="translate(332 212) rotate(32)">
+      <rect x="-26" y="-24" width="60" height="48" rx="14" fill="#1e293b"/>
+      <circle cx="0" cy="0" r="8" fill="#e2e8f0"/>
+      <path d="M34 -9 L146 -9 L158 0 L146 9 L126 9 L122 3 L112 9 L96 9 L90 2 L80 9 L34 9 Z" fill="url(#silver)"/>
+      <rect x="44" y="-3" width="88" height="4" rx="2" fill="#475569" opacity="0.45"/>
+    </g>
+    <!-- Small brass locker key -->
+    <g transform="translate(298 228) rotate(118)">
+      <circle cx="0" cy="0" r="24" fill="url(#brass)"/>
+      <circle cx="-6" cy="0" r="7" fill="#e0e7ff"/>
+      <path d="M22 -7 L112 -7 L118 0 L112 7 L96 7 L92 1 L84 7 L72 7 L68 2 L58 7 L22 7 Z" fill="url(#brass)"/>
+    </g>
+  </g>
+</svg>

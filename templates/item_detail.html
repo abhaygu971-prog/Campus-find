@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% block title %}{{ item.item_name }} – CampusFind{% endblock %}
+
+{% block content %}
+<section class="section detail-section">
+    <div class="container">
+        <!-- Back navigation -->
+        <div class="detail-breadcrumb">
+            <a href="{{ url_for('browse') }}" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i> Back to Browse Items
+            </a>
+            <span class="report-id">Report #{{ item.id }}</span>
+        </div>
+
+        <!-- Main Item Detail Card -->
+        <div class="detail-card animate-fade-up">
+            <div class="detail-image-column">
+                <div class="detail-image-box">
+                    {% if item.image %}
+                        <img src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                             alt="{{ item.item_name }}"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="item-image-fallback large" style="display: none;">
+                            <i class="fa-solid fa-image"></i>
+                            <span>No image uploaded</span>
+                        </div>
+                    {% else %}
+                        <div class="item-image-fallback large">
+                            <i class="fa-solid fa-box-archive"></i>
+                            <span>No photo provided</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                {% if is_admin %}
+                    <div class="admin-quick-bar">
+                        <span><i class="fa-solid fa-shield-halved"></i> Admin Controls</span>
+                        <div class="admin-quick-actions">
+                            <form action="{{ url_for('admin_update_status', item_id=item.id) }}" method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                {% if item.status == 'active' %}
+                                    <input type="hidden" name="status" value="recovered">
+                                    <button type="submit" class="btn btn-sm btn-success">
+                                        <i class="fa-solid fa-check"></i> Mark Recovered
+                                    </button>
+                                {% else %}
+                                    <input type="hidden" name="status" value="active">
+                                    <button type="submit" class="btn btn-sm btn-outline">
+                                        <i class="fa-solid fa-rotate-left"></i> Reopen
+                                    </button>
+                                {% endif %}
+                            </form>
+                            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm btn-primary">
+                                <i class="fa-solid fa-gauge"></i> Dashboard
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="detail-info-column">
+                <div class="detail-badges">
+                    <span class="badge {% if item.report_type == 'lost' %}badge-lost{% else %}badge-found{% endif %}">
+                        {% if item.report_type == 'lost' %}
+                            <i class="fa-solid fa-circle-exclamation"></i> Lost Item
+                        {% else %}
+                            <i class="fa-solid fa-hand-holding-heart"></i> Found Item
+                        {% endif %}
+                    </span>
+
+                    {% if item.status == 'recovered' %}
+                        <span class="badge badge-recovered">
+                            <i class="fa-solid fa-circle-check"></i> Recovered
+                        </span>
+                    {% else %}
+                        <span class="badge badge-active">
+                            <i class="fa-solid fa-clock"></i> Active
+                        </span>
+                    {% endif %}
+
+                    <span class="badge badge-category">
+                        <i class="fa-solid fa-tag"></i> {{ item.category }}
+                    </span>
+                </div>
+
+                <h1 class="detail-title">{{ item.item_name }}</h1>
+
+                <div class="detail-description">
+                    <h3><i class="fa-solid fa-align-left"></i> Complete Description</h3>
+                    <p>{{ item.description }}</p>
+                </div>
+
+                <div class="detail-meta-grid">
+                    <div class="meta-tile">
+                        <span class="meta-icon blue"><i class="fa-solid fa-user"></i></span>
+                        <div>
+                            <small>{% if item.report_type == 'lost' %}Reported By{% else %}Found By{% endif %}</small>
+                            <strong>{{ item.student_name }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="meta-tile">
+                        <span class="meta-icon purple"><i class="fa-solid fa-location-dot"></i></span>
+                        <div>
+                            <small>{% if item.report_type == 'lost' %}Last Seen Location{% else %}Found Location{% endif %}</small>
+                            <strong>{{ item.location }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="meta-tile">
+                        <span class="meta-icon indigo"><i class="fa-regular fa-calendar"></i></span>
+                        <div>
+                            <small>{% if item.report_type == 'lost' %}Date Lost{% else %}Date Found{% endif %}</small>
+                            <strong>{{ item.item_date }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="meta-tile">
+                        <span class="meta-icon {% if item.status == 'recovered' %}green{% else %}amber{% endif %}">
+                            <i class="fa-solid {% if item.status == 'recovered' %}fa-circle-check{% else %}fa-hourglass-half{% endif %}"></i>
+                        </span>
+                        <div>
+                            <small>Recovery Status</small>
+                            <strong>{{ item.status|capitalize }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information Box (shown ONLY on item details page) -->
+                <div class="contact-box">
+                    <div class="contact-box-header">
+                        <i class="fa-solid fa-address-card"></i>
+                        <div>
+                            <h4>Contact Information</h4>
+                            <p>Reach out directly to verify ownership or coordinate handover.</p>
+                        </div>
+                    </div>
+                    <div class="contact-value-row">
+                        <span class="contact-value" id="contactText">{{ item.contact }}</span>
+                        <button type="button" class="btn btn-sm btn-primary" id="copyContactBtn" data-copy="{{ item.contact }}">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="safety-tip">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>
+                        <strong>Tip:</strong> Meet in a busy campus spot (like the library desk or security office) and confirm a unique detail before handing over the item.
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Items -->
+        {% if related_items %}
+            <div class="related-section">
+                <div class="section-header">
+                    <div>
+                        <span class="section-tag">Same Category</span>
+                        <h2>More in {{ item.category }}</h2>
+                    </div>
+                    <a href="{{ url_for('browse', category=item.category) }}" class="btn btn-outline">
+                        Explore Category <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="items-grid">
+                    {% for related in related_items %}
+                        <article class="item-card">
+                            <div class="item-image-wrap">
+                                {% if related.image %}
+                                    <img src="{{ url_for('static', filename='uploads/' + related.image) }}"
+                                         alt="{{ related.item_name }}"
+                                         loading="lazy">
+                                {% else %}
+                                    <div class="item-image-fallback">
+                                        <i class="fa-solid fa-box-archive"></i>
+                                        <span>{{ related.category }}</span>
+                                    </div>
+                                {% endif %}
+                                <div class="card-badges">
+                                    <span class="badge {% if related.report_type == 'lost' %}badge-lost{% else %}badge-found{% endif %}">
+                                        {{ related.report_type|capitalize }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="item-card-body">
+                                <span class="item-category"><i class="fa-solid fa-tag"></i> {{ related.category }}</span>
+                                <h3 class="item-title">{{ related.item_name }}</h3>
+                                <div class="item-meta">
+                                    <span><i class="fa-solid fa-location-dot"></i> {{ related.location }}</span>
+                                    <span><i class="fa-regular fa-calendar"></i> {{ related.item_date }}</span>
+                                </div>
+                                <a href="{{ url_for('item_detail', item_id=related.id) }}" class="btn btn-card">
+                                    View Details <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
